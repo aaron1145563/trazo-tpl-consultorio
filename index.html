@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dr. Nombre — Consultorio Médico</title>
+<meta name="description" content="Consultorio médico profesional. Consultas, diagnósticos y tratamientos. Agenda tu cita hoy."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brand:#2563eb;--brand-dark:#1d4ed8;--dark:#0f172a;--light:#f8fafc;--gray:#64748b;--radius:16px}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:var(--light)}
+a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(10px);padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.logo span{color:var(--brand)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:#ccc;font-size:13px;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--brand);color:#fff!important;padding:10px 20px;border-radius:50px;font-size:13px}
+@media(max-width:768px){.nav-links a:not(.nav-cta){display:none}}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 24px 80px;background:linear-gradient(135deg,var(--dark) 0%,#1e293b 100%);color:#fff;overflow:hidden}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 span{color:var(--brand)}
+.hero p{font-size:17px;color:#94a3b8;margin-bottom:32px;line-height:1.7}
+.hero-img{aspect-ratio:1;border-radius:var(--radius);background:#1e293b;border:1px solid #334155;display:flex;align-items:center;justify-content:center;font-size:80px}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr}.hero-img{display:none}}
+.btn{padding:14px 32px;border-radius:50px;font-size:15px;font-weight:700;border:none;cursor:pointer;display:inline-block;transition:all .2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+
+.section{padding:80px 24px;max-width:1100px;margin:0 auto}
+.section-tag{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:40px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.srv-card{background:#fff;border-radius:var(--radius);padding:32px;border:1px solid #e2e8f0;transition:all .3s}
+.srv-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+.srv-icon{font-size:36px;margin-bottom:16px}
+.srv-card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.srv-card p{font-size:14px;color:var(--gray);line-height:1.6}
+
+.trust{background:#fff;padding:80px 24px}
+.trust-inner{max-width:1100px;margin:0 auto}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.trust-item{padding:24px}
+.trust-num{font-size:36px;font-weight:800;color:var(--brand)}
+.trust-label{font-size:13px;color:var(--gray);margin-top:4px}
+
+.schedule{background:var(--dark);color:#fff;padding:80px 24px}
+.schedule-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.schedule-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.schedule-row span:last-child{color:var(--brand);font-weight:600}
+@media(max-width:768px){.schedule-inner{grid-template-columns:1fr}}
+
+.location{padding:80px 24px;background:#fff}
+.location-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.map-placeholder{aspect-ratio:16/10;border-radius:var(--radius);background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px}
+@media(max-width:768px){.location-inner{grid-template-columns:1fr}}
+
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:99;background:#25d366;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+footer{background:var(--dark);color:#94a3b8;text-align:center;padding:32px 24px;font-size:12px}
+footer a{color:var(--brand)}
+.reveal{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>⚕</span> Dr. Nombre</div>
+  <div class="nav-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#horario">Horario</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto" class="nav-cta">Agendar cita</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Tu <span>salud</span> en las mejores manos</h1>
+      <p>Medicina general, diagnóstico y tratamiento integral. Atención profesional y personalizada para toda la familia.</p>
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20agendar%20una%20consulta" class="btn btn-primary">Agendar consulta</a>
+    </div>
+    <div class="hero-img">🩺</div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="section-tag">Servicios médicos</div>
+  <h2 class="section-title">¿Cómo te podemos ayudar?</h2>
+  <div class="services-grid">
+    <div class="srv-card reveal">
+      <div class="srv-icon">🩺</div>
+      <h3>Consulta general</h3>
+      <p>Evaluación médica completa, diagnóstico y tratamiento. Atención para adultos y niños.</p>
+    </div>
+    <div class="srv-card reveal">
+      <div class="srv-icon">💉</div>
+      <h3>Vacunación</h3>
+      <p>Esquema completo de vacunación para todas las edades. Vacunas de temporada.</p>
+    </div>
+    <div class="srv-card reveal">
+      <div class="srv-icon">🔬</div>
+      <h3>Estudios de laboratorio</h3>
+      <p>Solicitud e interpretación de análisis clínicos, biometría hemática, química sanguínea.</p>
+    </div>
+    <div class="srv-card reveal">
+      <div class="srv-icon">❤️</div>
+      <h3>Control de enfermedades crónicas</h3>
+      <p>Seguimiento de diabetes, hipertensión, colesterol y otras condiciones crónicas.</p>
+    </div>
+    <div class="srv-card reveal">
+      <div class="srv-icon">👶</div>
+      <h3>Pediatría</h3>
+      <p>Control de niño sano, revisiones periódicas, atención de enfermedades infantiles.</p>
+    </div>
+    <div class="srv-card reveal">
+      <div class="srv-icon">📋</div>
+      <h3>Certificados médicos</h3>
+      <p>Certificados para trabajo, escuela, deporte y trámites oficiales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="trust-inner">
+    <div class="section-tag" style="text-align:center">Confianza</div>
+    <h2 class="section-title" style="text-align:center">Números que nos respaldan</h2>
+    <div class="trust-grid">
+      <div class="trust-item reveal"><div class="trust-num">+10</div><div class="trust-label">Años de experiencia</div></div>
+      <div class="trust-item reveal"><div class="trust-num">+5,000</div><div class="trust-label">Pacientes atendidos</div></div>
+      <div class="trust-item reveal"><div class="trust-num">98%</div><div class="trust-label">Satisfacción</div></div>
+      <div class="trust-item reveal"><div class="trust-num">Cédula</div><div class="trust-label">Profesional verificada</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="horario">
+  <div class="schedule-inner">
+    <div>
+      <div class="section-tag" style="color:var(--brand)">Horario de consulta</div>
+      <h2 class="section-title" style="color:#fff">Estamos para ti</h2>
+      <p style="color:#94a3b8">Recomendamos agendar cita para evitar tiempos de espera. Urgencias sin cita previa.</p>
+    </div>
+    <div>
+      <div class="schedule-row"><span>Lunes a Viernes</span><span>9:00 – 14:00 / 16:00 – 20:00</span></div>
+      <div class="schedule-row"><span>Sábado</span><span>9:00 – 14:00</span></div>
+      <div class="schedule-row"><span>Domingo</span><span style="color:#ef4444">Cerrado</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="ubicacion">
+  <div class="location-inner">
+    <div>
+      <div class="section-tag">Encuéntranos</div>
+      <h2 class="section-title">Consultorio</h2>
+      <p style="color:var(--gray);line-height:1.8;margin-bottom:20px">
+        📍 Av. Ejemplo #456, Consultorio 3, Col. Centro<br>
+        Ciudad, Estado, CP 01234<br><br>
+        📞 55 1234 5678<br>
+        📧 dr.nombre@ejemplo.com
+      </p>
+      <a href="https://wa.me/521234567890?text=Hola,%20quiero%20agendar%20una%20consulta" class="btn btn-primary" id="contacto">Agendar consulta</a>
+    </div>
+    <div class="map-placeholder">📍 Mapa de Google aquí</div>
+  </div>
+</section>
+
+<a class="wa-float" href="https://wa.me/521234567890" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2a10 10 0 00-8.493 15.262L2 22l4.875-1.476A10 10 0 1012 2z"/></svg>
+</a>
+
+<footer>
+  <p>© 2026 Dr. Nombre · Todos los derechos reservados</p>
+  <p style="margin-top:8px">Sitio web por <a href="https://aaron1145563.github.io/trazo-web-landing/" target="_blank">Trazo Web Studio</a></p>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
